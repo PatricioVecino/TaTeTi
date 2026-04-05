@@ -36,6 +36,18 @@ public class MainActivity extends AppCompatActivity {
 
         loadingAnim.setVisibility(View.GONE);
 
+        cruces.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            if (isChecked) {
+                circulos.setChecked(false);
+            }
+        });
+
+        circulos.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            if (isChecked) {
+                cruces.setChecked(false);
+            }
+        });
+
         comenzar.setOnClickListener(v -> {
 
             String nombre = edtNombre.getText().toString();
@@ -57,6 +69,8 @@ public class MainActivity extends AppCompatActivity {
             String finalNombre = nombre;
 
             new Handler().postDelayed(() -> {
+                loadingAnim.cancelAnimation();
+                loadingAnim.setVisibility(View.GONE);
                 pasaje(finalNombre, finalJuegaConCruces);
             }, 2000);
         });
