@@ -2,6 +2,7 @@ package com.example.tateti;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
@@ -11,12 +12,15 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import com.airbnb.lottie.LottieAnimationView;
+import android.os.Handler;
 
 public class MainActivity extends AppCompatActivity {
 
     EditText edtNombre;
     Button comenzar;
     CheckBox cruces, circulos;
+    LottieAnimationView loadingAnim;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,7 +32,9 @@ public class MainActivity extends AppCompatActivity {
         cruces = findViewById(R.id.Cruces);
         circulos = findViewById(R.id.Circulos);
         comenzar = findViewById(R.id.comenzar);
+        loadingAnim = findViewById(R.id.loadingAnim);
 
+        loadingAnim.setVisibility(View.GONE);
 
         comenzar.setOnClickListener(v -> {
 
@@ -43,7 +49,16 @@ public class MainActivity extends AppCompatActivity {
                 juegaConCruces = true;
             }
 
-            pasaje(nombre,juegaConCruces);
+            loadingAnim.setVisibility(View.VISIBLE);
+            loadingAnim.playAnimation();
+            comenzar.setEnabled(false);
+
+            boolean finalJuegaConCruces = juegaConCruces;
+            String finalNombre = nombre;
+
+            new Handler().postDelayed(() -> {
+                pasaje(finalNombre, finalJuegaConCruces);
+            }, 2000);
         });
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
